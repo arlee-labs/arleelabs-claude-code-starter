@@ -1,107 +1,77 @@
-# Arlee Labs Claude Code Starter (`POST /v1/messages`)
+# Arlee Labs — Remote MCP Starter for Claude Code & AI Clients
 
-Step-by-step setup and offline-verifiable configuration kit for running **Claude Code CLI** and Anthropic Messages API clients through **Arlee Labs** (`https://api.arleelabs.com`) with one `ARLEE_API_KEY` and prepaid USD card billing.
+Secret-free setup templates and zero-dependency Python 3.10+ verifier for connecting **Claude Code** and other MCP clients to the **Arlee Labs Remote MCP server** (`https://api.arleelabs.com/mcp`, Streamable HTTP + OAuth sign-in).
 
-## Canonical Links & Documentation
+Connect once to generate **images, video, voice, and text** directly from Claude Code or your favorite AI client under one flat-price subscription with hourly quotas and monthly video credits — sharing the exact same limits as the Arlee Labs Web Studio and HTTP API.
 
-- **Website:** [https://arleelabs.com](https://arleelabs.com)
-- **Live Model Catalog (138 models):** [https://arleelabs.com/models](https://arleelabs.com/models)
-- **Claude API Pricing Comparison:** [https://arleelabs.com/compare/claude-api-pricing](https://arleelabs.com/compare/claude-api-pricing)
-- **API Reference:** [https://arleelabs.com/docs/api-reference](https://arleelabs.com/docs/api-reference)
-- **Public OpenAPI Specification:** [https://arleelabs.com/api/public/openapi.json](https://arleelabs.com/api/public/openapi.json)
-- **FAQ & Contact:** [https://arleelabs.com/faq](https://arleelabs.com/faq) · [https://arleelabs.com/contact](https://arleelabs.com/contact)
+## Claude Code Quickstart (2 Steps)
 
----
+1. Add the remote MCP server over Streamable HTTP:
+   ```bash
+   claude mcp add --transport http arlee https://api.arleelabs.com/mcp
+   ```
+   *(Add `--scope user` after `http` if you want Arlee available across every project.)*
+2. Inside Claude Code, run `/mcp`, pick `arlee`, and sign in via browser OAuth.
+3. Ask Claude Code to generate assets using your Arlee plan:
+   > "Make an image of a red fox in the snow with Arlee."
 
-## Verified Claude 5.5 Token Rates on Arlee Labs
+## Quick Verification (Offline by Default)
 
-| Model ID | Arlee Labs Input (per 1M tokens) | Arlee Labs Output (per 1M tokens) | Wire Contract | Recommended Role |
-|---|---|---|---|---|
-| `claude-sonnet-5-5` | **$0.60** | **$3.00** | `POST /v1/messages` | Daily interactive coding, multi-file edits, tool loops |
-| `claude-opus-5-5` | **$1.20** | **$6.00** | `POST /v1/messages` | Deep architectural refactoring, complex debugging |
-
-> **Billing & Operator:** Customers pay by card in USD against a prepaid balance. Arlee Labs is operated by Arlee, LLC, 2810 N Church St, STE 91730, Wilmington, DE 19802, USA (`admin@arleelabs.com`).
-
----
-
-## Critical Endpoint & Authentication Rules
-
-1. **Omit trailing `/v1` in `ANTHROPIC_BASE_URL`:**
-   Set `ANTHROPIC_BASE_URL=https://api.arleelabs.com` (without `/v1`). The Anthropic SDK and Claude Code CLI append `/v1/messages` automatically. Adding `/v1` to `ANTHROPIC_BASE_URL` creates a broken `/v1/v1/messages` path (`HTTP 404`).
-2. **Environment-based credentials (`ARLEE_API_KEY` -> `ANTHROPIC_API_KEY` / `ANTHROPIC_AUTH_TOKEN`):**
-   - For standard `x-api-key` authentication on `POST https://api.arleelabs.com/v1/messages`, export `ANTHROPIC_API_KEY="$ARLEE_API_KEY"` (and `ANTHROPIC_AUTH_TOKEN="$ARLEE_API_KEY"` if your local wrapper expects a bearer token).
-   - Never commit live API keys or JWT tokens into `.claude/settings.json` or any tracked file.
-3. **Verify active session settings before sending code context:**
-   Run `/status` inside Claude Code immediately after launch to confirm the active base URL (`https://api.arleelabs.com`) and selected model (`claude-sonnet-5-5` or `claude-opus-5-5`).
-
----
-
-## Step-by-Step Setup
-
-### 1. macOS / Linux / WSL (`bash` / `zsh`)
+`verify_arlee_mcp_setup.py` defaults to `--dry-run` (zero network calls, zero secrets required):
 
 ```bash
-# Read your Arlee Labs key silently without saving it to shell history
-read -rs -p "Arlee Labs API Key: " ARLEE_API_KEY && echo
-export ARLEE_API_KEY
-export ANTHROPIC_API_KEY="$ARLEE_API_KEY"
-export ANTHROPIC_AUTH_TOKEN="$ARLEE_API_KEY"
-
-# Origin URL without trailing /v1 (Claude Code appends /v1/messages)
-export ANTHROPIC_BASE_URL="https://api.arleelabs.com"
-export ANTHROPIC_MODEL="claude-sonnet-5-5"
-
-# Validate your configuration offline before launching Claude Code
-python3 -B verify_arlee_claude_code.py
-
-# Launch Claude Code
-claude
+python3 verify_arlee_mcp_setup.py
+python3 verify_arlee_mcp_setup.py --client claude-code
+python3 verify_arlee_mcp_setup.py --client cursor
+python3 -m unittest discover -s . -p "test_*.py" -v
 ```
 
-### 2. Windows PowerShell
+## Supported MCP Clients
 
-```powershell
-$sec = Read-Host "Arlee Labs API Key" -AsSecureString
-$BSTR = [System.Runtime.InteropServices.Marshal]::SecureStringToBSTR($sec)
-$env:ARLEE_API_KEY = [System.Runtime.InteropServices.Marshal]::PtrToStringAuto($BSTR)
-$env:ANTHROPIC_API_KEY = $env:ARLEE_API_KEY
-$env:ANTHROPIC_AUTH_TOKEN = $env:ARLEE_API_KEY
-[System.Runtime.InteropServices.Marshal]::ZeroFreeBSTR($BSTR)
+| Client | Transport & Auth | Setup |
+| --- | --- | --- |
+| **Claude Code** | Streamable HTTP + OAuth | `claude mcp add --transport http arlee https://api.arleelabs.com/mcp`, then `/mcp` -> `arlee` |
+| **Claude (Web / Desktop / Mobile)** | Custom connector + OAuth | Settings / Customize -> Connectors -> Add custom connector -> `https://api.arleelabs.com/mcp` |
+| **ChatGPT** | Custom MCP server + OAuth | `chatgpt.com/plugins` -> Add custom MCP server -> `https://api.arleelabs.com/mcp` |
+| **Codex** | Streamable HTTP + OAuth | `codex mcp add arlee --url https://api.arleelabs.com/mcp` && `codex mcp login arlee` |
+| **Cursor** | `~/.cursor/mcp.json` + OAuth | `{"mcpServers": {"arlee": {"url": "https://api.arleelabs.com/mcp"}}}` |
+| **VS Code** | User `mcp.json` + OAuth | `{"servers": {"arlee": {"type": "http", "url": "https://api.arleelabs.com/mcp"}}}` |
+| **Gemini CLI** | Streamable HTTP + OAuth | `gemini mcp add --transport http arlee https://api.arleelabs.com/mcp`, then `/mcp auth arlee` |
+| **OpenCode** | Streamable HTTP + OAuth | `opencode mcp add arlee --url https://api.arleelabs.com/mcp` && `opencode mcp auth arlee` |
+| **OpenClaw** | Streamable HTTP + OAuth | `openclaw mcp add arlee --url https://api.arleelabs.com/mcp --transport streamable-http --auth oauth` |
+| **Hermes** | `~/.hermes/config.yaml` + OAuth | `mcp_servers.arlee` with `url: "https://api.arleelabs.com/mcp"`, `auth: oauth`, then `hermes mcp login arlee` |
+| **n8n** | HTTP Streamable + Bearer Auth | MCP Client Tool node with Endpoint `https://api.arleelabs.com/mcp` and Bearer token credential |
 
-$env:ANTHROPIC_BASE_URL = "https://api.arleelabs.com"
-$env:ANTHROPIC_MODEL = "claude-sonnet-5-5"
+See all client guides at [https://arleelabs.com/docs/mcp](https://arleelabs.com/docs/mcp).
 
-python -B .\verify_arlee_claude_code.py
-claude
-```
+## 8 Remote MCP Tools
 
-### 3. Project-Local `.claude/settings.json` Template (Zero Hardcoded Secrets)
+| Tool | Description | Key Arguments |
+| --- | --- | --- |
+| `models` | List the models included in your active plan | *(none)* |
+| `usage` | Inspect current hourly limits, monthly video credits, and reset timestamps | *(none)* |
+| `generate_text` | Generate text with a text model (`gemini-4-neon`, `gemini-4-hydrogen`, `gemini-3.5-flash-lite`, `gpt-6.1-terra`, `claude-sonnet-5-5`, `claude-haiku-5-5`) | `model`, `prompt` or `messages`, optional `max_tokens`, `request_id` |
+| `generate_image` | Generate one image from a prompt or up to 10 `reference_images` (`nano-banana-3`, `nano-banana-2.1`, `nano-banana-pro`, `nano-banana-2-lite`, `chatgpt-image-2.6-fast`, `chatgpt-image-2.6-thinking`) | `model`, `prompt`, optional `size`, `reference_images` (<= 10), `request_id` |
+| `generate_speech` | Synthesize audio (`eleven_v4`, `eleven_v4_turbo`, `gemini-3.8-flash-tts`) | `model`, `input`, optional `voice`, `response_format`, `request_id` |
+| `transcribe_audio` | Transcribe base64 audio up to 25 MB *(appears once a transcription model is active in catalog)* | `model`, `audio_base64`, `filename`, optional `max_minutes`, `request_id` |
+| `start_video` | Start an async video job (`gemini-omni-1.2-flash`, `veo-3.1-lite`) and return its `id` | `model`, `prompt`, optional `duration_seconds`, `resolution`, `aspect_ratio`, `request_id` |
+| `video_status` | Poll a video job by `id` and retrieve the link when completed | `id` |
 
-Keep credentials in environment variables and commit only non-secret model and origin settings:
+## Shared Subscription Limits
 
-```json
-{
-  "env": {
-    "ANTHROPIC_BASE_URL": "https://api.arleelabs.com",
-    "ANTHROPIC_MODEL": "claude-sonnet-5-5",
-    "ANTHROPIC_SMALL_FAST_MODEL": "claude-sonnet-5-5"
-  }
-}
-```
+- **Trial:** 3 days for `$5` · **Beta seats:** up to 10 at a time, beta price locked while subscribed · Card via Stripe in USD.
+- **Creator (`$39/mo` beta, `$79/mo` regular):** `125` images/hr · `200,000` voice chars/hr · `200,000` text tokens/hr · `60` video credits/mo · `5` parallel jobs
+- **Pro (`$119/mo` beta, `$239/mo` regular):** `500` images/hr · `500,000` voice chars/hr · `500,000` text tokens/hr · `150` video credits/mo · `15` parallel jobs
+- **Business (`$199/mo` beta, `$399/mo` regular):** `1,000` images/hr · `1,000,000` voice chars/hr · `2,000,000` text tokens/hr · `600` video credits/mo · `25` parallel jobs
 
----
+Hourly limits reset at the top of every hour (UTC). Video credits renew monthly and do not roll over.
 
-## Offline Verifier & CLI (`verify_arlee_claude_code.py`)
+## Links
 
-Run the bundled zero-dependency Python 3.10+ stdlib verifier to validate `ANTHROPIC_BASE_URL` normalization (rejecting trailing `/v1`), secret hygiene, exact `Decimal` token cost estimation (`claude-sonnet-5-5` at `$0.60/$3.00` and `claude-opus-5-5` at `$1.20/$6.00` per 1M tokens), and `Retry-After` header parsing with **zero network calls**:
+- [MCP Guide](https://arleelabs.com/docs/mcp)
+- [Pricing & Models](https://arleelabs.com/pricing)
+- [API Reference](https://arleelabs.com/docs/api-reference)
+- [Public OpenAPI 3.1](https://arleelabs.com/api/public/openapi.json)
+- [FAQ](https://arleelabs.com/faq) · [Contact](https://arleelabs.com/contact)
 
-```bash
-# Default offline self-check (0 network calls, prints JSON with "ok": true)
-python3 -B verify_arlee_claude_code.py
-
-# Validate a local .claude/settings.json file offline
-python3 -B verify_arlee_claude_code.py --settings .claude/settings.json
-
-# Estimate USD session cost offline
-python3 -B verify_arlee_claude_code.py --estimate --model claude-opus-5-5 --input-tokens 500000 --output-tokens 250000
-```
+Operated by **Arlee, LLC**, 2810 N Church St, STE 91730, Wilmington, DE 19802, USA (`admin@arleelabs.com`).
