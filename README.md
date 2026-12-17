@@ -1,5 +1,17 @@
 # Arlee Labs — Remote MCP Starter for Claude Code & AI Clients
 
+## Try it offline
+
+Run the media planner tests before building a batch.
+
+```sh
+python3 -B -m unittest discover -s .
+```
+
+![Excerpt from the offline run](offline-preview.png)
+
+[View plans](https://arleelabs.com/pricing?utm_source=github&utm_medium=readme&utm_campaign=arleelabs-claude-code-starter&utm_content=quickstart)
+
 Secret-free setup templates and zero-dependency Python 3.10+ verifier for connecting **Claude Code** and other MCP clients to the **Arlee Labs Remote MCP server** (`https://api.arleelabs.com/mcp`, Streamable HTTP + OAuth sign-in).
 
 Connect once to generate **images, video, voice, and text** directly from Claude Code or your favorite AI client under one flat-price subscription with hourly quotas and monthly video credits — sharing the exact same limits as the Arlee Labs Web Studio and HTTP API.
@@ -42,7 +54,7 @@ python3 -m unittest discover -s . -p "test_*.py" -v
 | **Hermes** | `~/.hermes/config.yaml` + OAuth | `mcp_servers.arlee` with `url: "https://api.arleelabs.com/mcp"`, `auth: oauth`, then `hermes mcp login arlee` |
 | **n8n** | HTTP Streamable + Bearer Auth | MCP Client Tool node with Endpoint `https://api.arleelabs.com/mcp` and Bearer token credential |
 
-See all client guides at [https://arleelabs.com/docs/mcp](https://arleelabs.com/docs/mcp).
+See all client guides at [https://arleelabs.com/docs/mcp](https://arleelabs.com/docs/mcp?utm_source=github&utm_medium=readme&utm_campaign=arleelabs-claude-code-starter&utm_content=guide).
 
 ## 8 Remote MCP Tools
 
@@ -68,10 +80,10 @@ Hourly limits reset at the top of every hour (UTC). Video credits renew monthly 
 
 ## Links
 
-- [MCP Guide](https://arleelabs.com/docs/mcp)
-- [Pricing & Models](https://arleelabs.com/pricing)
-- [API Reference](https://arleelabs.com/docs/api-reference)
-- [Public OpenAPI 3.1](https://arleelabs.com/api/public/openapi.json)
-- [FAQ](https://arleelabs.com/faq) · [Contact](https://arleelabs.com/contact)
+- [MCP Guide](https://arleelabs.com/docs/mcp?utm_source=github&utm_medium=readme&utm_campaign=arleelabs-claude-code-starter&utm_content=guide)
+- [Pricing & Models](https://arleelabs.com/pricing?utm_source=github&utm_medium=readme&utm_campaign=arleelabs-claude-code-starter&utm_content=guide)
+- [API Reference](https://arleelabs.com/docs/api-reference?utm_source=github&utm_medium=readme&utm_campaign=arleelabs-claude-code-starter&utm_content=guide)
+- [Public OpenAPI 3.1](https://arleelabs.com/api/public/openapi.json?utm_source=github&utm_medium=readme&utm_campaign=arleelabs-claude-code-starter&utm_content=guide)
+- [FAQ](https://arleelabs.com/faq?utm_source=github&utm_medium=readme&utm_campaign=arleelabs-claude-code-starter&utm_content=guide) · [Contact](https://arleelabs.com/contact?utm_source=github&utm_medium=readme&utm_campaign=arleelabs-claude-code-starter&utm_content=guide)
 
 Operated by **Arlee, LLC**, 2810 N Church St, STE 91730, Wilmington, DE 19802, USA (`admin@arleelabs.com`).
