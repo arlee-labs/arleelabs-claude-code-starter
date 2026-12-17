@@ -2,7 +2,7 @@
 
 ## Try it offline
 
-Run the media planner tests before building a batch.
+Validate the MCP setup against the included test cases.
 
 ```sh
 python3 -B -m unittest discover -s .
@@ -10,7 +10,7 @@ python3 -B -m unittest discover -s .
 
 ![Excerpt from the offline run](offline-preview.png)
 
-[View plans](https://arleelabs.com/pricing?utm_source=github&utm_medium=readme&utm_campaign=arleelabs-claude-code-starter&utm_content=quickstart)
+[Connect Claude Code](https://arleelabs.com/docs/mcp?utm_source=github&utm_medium=readme&utm_campaign=arleelabs-claude-code-starter&utm_content=quickstart)
 
 Secret-free setup templates and zero-dependency Python 3.10+ verifier for connecting **Claude Code** and other MCP clients to the **Arlee Labs Remote MCP server** (`https://api.arleelabs.com/mcp`, Streamable HTTP + OAuth sign-in).
 
