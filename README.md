@@ -1,5 +1,7 @@
 # Arlee Labs — Remote MCP Starter for Claude Code & AI Clients
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-arlee-labs-arleelabs-claude-code-starter-28dbd8f0/badge.svg)](https://www.tensorblock.co/mcp/servers/github-arlee-labs-arleelabs-claude-code-starter-28dbd8f0)
+
 ## Try it offline
 
 Validate the MCP setup against the included test cases.
